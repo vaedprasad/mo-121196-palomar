@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: Dense reciprocal pairs of binary power series
+  description: >-
+    For every positive epsilon there is a formal power series over the field
+    with two elements, with constant coefficient one, whose joint upper density
+    of ones with its multiplicative inverse exceeds one minus epsilon.
+  authors: [Vaed Prasad]
+  responsible_maintainers: [Vaed Prasad]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B05, 13F25]
+sources:
+  - title: "Sum of densities of support of A and 1/A over the field with two elements"
+    authors: [Roland Bacher]
+    type: other
+    id: https://mathoverflow.net/questions/121196
+    relationship: background
+    note: Bacher posed the unrestricted question and a separate rational-function refinement in 2013.
+  - title: "Left to Solve statement for MathOverflow 121196"
+    authors: [mradon1337]
+    type: other
+    id: https://github.com/vaedprasad/open-math-agents/blob/0e075927fcbbbf8b7e7f8105d279c428bf50d0ac/statements/mo-121196.lean
+    relationship: adapts
+    license: Apache-2.0
+    note: Source for the definitions of the finite joint density and its limit superior.
+  - title: "Dense reciprocal pairs of binary power series, original Lean submission"
+    authors: [Vaed Prasad]
+    type: other
+    id: https://github.com/vaedprasad/open-math-agents/blob/0e075927fcbbbf8b7e7f8105d279c428bf50d0ac/proofs/mo-121196.lean
+    relationship: adapts
+    note: Port of this project's one-file construction and proof from Lean 4.33.1.
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/147462
+    relationship: adapts
+    note: Earlier Left to Solve submission by Vaed Prasad's project.
+status:
+  scope: >-
+    Joint upper density of ones for an arbitrary binary power series and its
+    inverse. The rational-function refinement, the existence of an ordinary density
+    limit and the attainment of density exactly one are outside the theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Working under Vaed Prasad's direction, Codex developed the construction,
+        derived the coefficient estimates, wrote the Lean proof and ported it to
+        the Palomar toolchain. Exploratory computation and Mathlib tactics supported the work.
+  notes: >-
+    Vaed Prasad directed the research and is responsible for the submission.
+    Codex performed the mathematical derivation, formalization and assisted writing.
+fidelity:
+  divergences: >-
+    The theorem uses the same limit superior over common initial segments as Bacher's
+    question. The two binary digits are lifted to real numbers before summation.
+    The cubic-algebraicity observation in the accompanying exposition is not a compared claim.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    The earlier Lean 4.33.1 proof passed the independent Left to Solve verifier.
+    No independent human mathematical review is claimed.
+alignment:
+  namespace: BinaryReciprocals
+  statements:
+    - source: "Roland Bacher, MathOverflow question 121196 (2013), unrestricted question"
+      lean: BinaryReciprocals.dense_inverse_pair
+      module: Solution
+      status: proved

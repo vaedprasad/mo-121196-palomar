@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks,pdftitle={Dense reciprocal pairs of binary power series},
+  pdfauthor={Vaed Prasad}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathrm{F}_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\K}{\F(x)}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title{Dense reciprocal pairs of binary power series}
+\author{Vaed Prasad}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $\varepsilon>0$ we construct an invertible series $A$ over
+$\F$ such that, along a common sequence of prefixes, the proportion of
+ones among the coefficients of $A$ and $A^{-1}$ exceeds $1-\varepsilon$.
+This answers the formal power series question of Roland Bacher. Each
+series in the construction has algebraic degree three over $\K$.
+\end{abstract}
+
+\section{The joint density}
+For $S\in\F[[x]]$ and $N\ge1$, let $\wt_N(S)$ count the degrees
+$0\le j<N$ at which $S$ has coefficient one. For a series $A$ with
+constant coefficient one, write
+\[
+ D_N(A)=\frac{\wt_N(A)+\wt_N(A^{-1})}{2N},\qquad
+ \delta(A)=\limsup_{N\to\infty}D_N(A).
+\]
+Bacher asked how large $\delta(A)$ can be~\cite{bacher}. His rational
+example $A=(1+x)/(1+x+x^2)$ gives $5/6$. He asked separately whether
+one can approach one among all power series and among rational functions.
+
+\begin{theorem}
+For every $\varepsilon>0$ there exists $A\in\F[[x]]$ with constant
+coefficient one, of degree three over $\K$, such that
+$\delta(A)>1-\varepsilon$.
+\end{theorem}
+
+The construction starts with a rational series $H$ whose coefficients
+are eventually all one. We construct two sparse corrections to $H$ so
+that the resulting series multiply to one. Their sparsity will be
+measured on the same prefixes throughout.
+
+\section{Constructing the reciprocal pair}
+Fix $h\ge1$ and put $L=4^h$ and $P=1+x+x^{3L}$. Define
+\[
+ V=\prod_{j\ge0}P(x^{4^j}).
+\]
+Every factor has constant coefficient one, and the first nonconstant
+term of the $j$th factor has degree $4^j$. Thus each coefficient of the
+product stabilizes after finitely many factors. Taking a fourth power
+over $\F$ replaces $x$ by $x^4$. Removing the first factor gives
+$V=PV^4$, and cancellation of the unit $V$ gives $PV^3=1$.
+
+\newpage
+Put
+\[
+ H=\frac{P}{1+x}=1+\frac{x^{3L}}{1+x},\qquad T=x^{2L}V^2,\qquad
+ A=H(1+T),\quad B=H(1+T+T^2).
+\]
+Both $A$ and $B$ have constant coefficient one. The product of the two
+expressions in parentheses is $1+T^3$. Moreover,
+\[
+ H^2T^3=\frac{P^2x^{6L}V^6}{(1+x)^2}
+       =\frac{x^{6L}}{(1+x)^2}=(H+1)^2.
+\]
+It follows that $AB=H^2+(H+1)^2=1$.
+
+\section{Bounding the sparse corrections}
+The two series that control the correction terms are $V$ and
+$W=V/(1+x)$. Dividing $V=(1+x+x^{3L})V^4$ by $1+x$ gives
+\begin{equation}\label{eq:W}
+ W=V^4+x^{3L}(1+x+x^2+x^3)W^4,
+\end{equation}
+since $V^4/(1+x)=(1+x)^3W^4$. Write $v(n)=\wt_n(V)$ and
+$w(n)=\wt_n(W)$. For any series $S$, the nonzero coefficients of $S^4$
+below degree $4n$ are exactly those of $S$ below $n$, moved to four
+times their original degrees. Multiplication by a nonnegative power of
+$x$ can only decrease a prefix count, and the count for a sum is at most
+the sum of the counts. Applying these facts to $V=PV^4$ and
+\eqref{eq:W} yields
+\[
+ v(4n)\le3v(n),\qquad w(4n)\le v(n)+4w(n).
+\]
+If $4n\le L$, the summand $x^{3L}V^4$ contributes nothing below $4n$,
+so $v(4n)\le2v(n)$. From $v(1)=1$ we obtain $v(L)\le2^h$. Also $W$
+agrees with $V^4$ below $L$, giving $w(L)=v(L/4)\le2^h$. Adding the
+two general inequalities and iterating now gives, for every $k\ge0$,
+\begin{equation}\label{eq:weight}
+ v(4^k L)+w(4^k L)\le 4^k\bigl(v(L)+w(L)\bigr)\le 4^k\,2^{h+1}.
+\end{equation}
+
+The deviations from $H$ have particularly simple expressions. Expanding
+$A+H=HT$ and $B+A=HT^2$ gives
+\begin{equation}\label{eq:changes}
+ A+H=x^{2L}\bigl(V^2+x^{3L}(1+x)W^2\bigr),\qquad B+A=x^{4L}W.
+\end{equation}
+For the first identity use $V^2/(1+x)=(1+x)W^2$. For the second use
+$PV^4=V$. Below degree $N$, squaring a series can only decrease its
+prefix count. Hence at most $v(N)+2w(N)$ coefficients change from $H$
+to $A$, and at most $w(N)$ more change from $A$ to $B$.
+
+Since $1/(1+x)=\sum_{j\ge0}x^j$, every coefficient of $H$ from degree
+$3L$ onward is one. In the two prefixes of $A$ and $B$ together, the
+total number of zeros is at most
+\[
+ 6L+\bigl(v(N)+2w(N)\bigr)+\bigl(v(N)+3w(N)\bigr)
+ \le 6L+5\bigl(v(N)+w(N)\bigr).
+\]
+\newpage
+Set $N_k=4^k L$. Divide by $2N_k$ and apply \eqref{eq:weight} to obtain
+\[
+ 1-D_{N_k}(A)\le \frac{3}{4^k}+\frac{5}{2^h}.
+\]
+Here $A$ depends only on $h$. With $h$ fixed, $N_k\to\infty$, so
+$\delta(A)\ge\limsup_{k\to\infty}D_{N_k}(A)\ge1-5/2^h$. Choosing $h$
+with $5/2^h<\varepsilon$ proves the density assertion.
+
+\paragraph{Lower densities.}
+For $N_k\le N<N_{k+1}$, the number of zeros in the two prefixes of
+length $N$ is bounded by their number at $N_{k+1}$. Since $N_{k+1}=4N_k$,
+\[
+ 1-D_N(A)\le4\bigl(1-D_{N_{k+1}}(A)\bigr)\le 3/4^k+20/2^h.
+\]
+Thus the joint lower density is at least $1-20/2^h$. The zero count in
+either series is bounded by the combined count, so each individual lower
+density is at least $1-40/2^h$.
+
+\section{Algebraic degree}
+Put $K=\K$. Since $3L$ is even, $P'=1$. Every irreducible factor of
+the nonconstant polynomial $P$ occurs with multiplicity one. Thus
+$1/P$ has a pole of order one at such a factor, whereas every pole of
+a cube in $K$ has order divisible by three. The cubic $Y^3-1/P$ has
+no root in $K$ and is irreducible. As $V^3=1/P$, we have $[K(V):K]=3$.
+The formula for $A$ gives $A\in K(V)$. Conversely,
+$V^2=(A/H+1)/x^{2L}$ and $V=P(V^2)^2$, so $V\in K(A)$. This gives
+$[K(A):K]=3$ and completes the proof. Bacher's question for rational
+functions remains outside the reach of this construction.
+
+\paragraph{Related work.}
+Cooper, Eichhorn and O'Bryant~\cite{ceo} studied densities of reciprocals
+of binary series, including random series and series with finite support.
+Anders~\cite{anders} exhibited four families of four-term polynomials
+whose reciprocals have densities tending to one. Each input polynomial
+has finite support and hence density zero. The theorem here controls the
+two members of each reciprocal pair on common prefixes.
+
+\paragraph{Formalization and contributions.}
+Vaed Prasad directed this work. OpenAI Codex agents developed the mathematical
+construction and proof, wrote the Lean formalization, and drafted this
+manuscript. The \href{https://github.com/lefttosolve2/open-math-agents/pull/147462}{Lean proof (Left to Solve \#147462)}
+verifies the limsup assertion against the
+\href{https://github.com/lefttosolve2/open-math-agents/pull/97434}{statement contributed by \texttt{mradon1337}}.
+The manuscript and proof are collected in the
+\href{https://github.com/vaedprasad/mo-121196-palomar}{accompanying repository}.
+
+\begin{thebibliography}{9}\small
+\bibitem{bacher} R. Bacher, Sum of densities of support of $A$ and $A^{-1}$ for
+$A=1+\cdots\in\F[[x]]$, \href{https://mathoverflow.net/q/121196}{MathOverflow question 121196} (2013).
+\bibitem{ceo} J. N. Cooper, D. Eichhorn and K. O'Bryant, Reciprocals of
+binary power series, \emph{Int. J. Number Theory} \textbf{2} (2006),
+499--522. \href{https://arxiv.org/abs/math/0506496}{arXiv:math/0506496}.
+\bibitem{anders} K. A. Anders, Odd behavior in the coefficients of reciprocals of
+binary power series, \emph{Int. J. Number Theory} \textbf{12} (2016),
+635--648. \href{https://doi.org/10.1142/S179304211650041X}{doi:10.1142/S179304211650041X}.
+\end{thebibliography}
+\end{document}
